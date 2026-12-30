@@ -30,10 +30,14 @@ results = results.sort_values("places_gained")
 ##############################################################################
 # The bars are sorted and there will be one bar for each driver.
 
-plt.barh(results["driverCode"], results["places_gained"])
+colors = ["crimson" if v < 0 else "seagreen" for v in results["places_gained"]]
+
+plt.barh(results["driverCode"], results["places_gained"],color=colors)
 plt.axvline(0, color="white", linewidth=0.8)
 plt.xlabel("Places gained")
 plt.title("2024 Italian Grand Prix")
 plt.tight_layout()
 plt.show()
+
+
 
